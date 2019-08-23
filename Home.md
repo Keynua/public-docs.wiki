@@ -52,7 +52,11 @@ Para crear el contrato, se tiene que enviar como un solo objeto JSON los siguien
 
 	* `language`
 
-	  Lenguaje del contrato. Lenguajes soportados actualmente: `"es"`, `"en"`
+	  Lenguaje del contrato. Lenguajes soportados actualmente: `"es"` y `"en"`
+
+	* `templateId`
+
+	  Es el identificador para la plantilla que se utilizará al crear el certificado.
 
 1. **Documentos**
 
@@ -64,7 +68,37 @@ Para crear el contrato, se tiene que enviar como un solo objeto JSON los siguien
 
 	* `base64`
 
-	  Nombre del documento incluída su extensión. Por ejemplo: `contrato-prestamo.pdf`
+	  Archivo encodificado en base64
+
+1. **Usuarios**
+
+	Los usuarios que firmarán los documentos. Mínimo 1, máximo 20.
+
+	* `name`
+
+	  El nombre de un usuario.
+
+	* `email`
+
+	  El correo electrónico de un usuario
+
+Ejemplo del cuerpo de una solicitud para crear un contrato:
+
+```
+{
+    "title": "Contrato de préstamo",
+    "language": "es",
+	"templateId": "mi-banco-t-001'
+    "documents": [{
+        "name": "Contrato entre dos partes.pdf",
+        "base64": {contenido encodificado en base64}
+    }],
+    "users": [
+        { "name": "Alfredo", "email": "alfredo@keynua.com" },
+        { "name": "Manuel", "email": "manuel@keynua.com" }
+    ]
+}
+```
 
 ### Response
 
