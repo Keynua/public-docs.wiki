@@ -18,15 +18,15 @@ Utilizamos códigos de errores de HTTP como:
 
 - `2xx`: para indicar que solicitudes exitosas
 - `5xx`: para indicar que ocurrió algún error por nuestra parte
-- `404`: para indicar que no hemos podido encontrar el recurso que has solicitado
+- `4xx`: para indicar algun error del usuario
 
 # Contracts
 
 Los contratos son....
 
-[`POST /v1/contracts`](#crear-un-contrato)
+[`PUT /contracts/v1`](#crear-un-contrato)
 
-[`GET /v1/contracts/:id`](#crear-un-contrato)
+[`GET /contracts/v1/:id`](#obtener-un-contrato)
 
 ## Crear un contrato
 
@@ -137,9 +137,9 @@ Ejemplo del cuerpo de una respuesta luego de una creación satisfactoria de un c
     }
   ],
   "items":[
-	  {
-		  "id": 0
-	  }
+	{
+	  "id": 0
+	}
   ]
 }
 ```
