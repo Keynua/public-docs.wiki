@@ -11,11 +11,11 @@ Nuestra API utiliza API Keys para autenticar las siguientes solicitudes:
 
 Para autenticar esta solicitudes se deben agregar las siguientes cabeceras:
 
-* `Authorization`
+- `Authorization`
 
   Token único de autorización
 
-* `x-api-key`
+- `x-api-key`
 
   API Key para acceder al servicio
 
@@ -31,7 +31,123 @@ Utilizamos códigos de errores de HTTP como:
 
 # Contracts
 
-Los contratos son....
+Un contrato es el objeto que contiene los documentos, usuarios e items que se utilizarán para completar una firma.
+
+Está compuesto por lo siguiente:
+
+1. **Información principal**
+
+   - `id`
+
+     Identificador único del contrato.
+
+   - `accountId`
+
+     Identificador único de la cuenta con la que se creó el contrato.
+
+   - `createdAt`
+
+     Fecha de creación del contrato.
+
+   - `startedAt`
+
+     Fecha de inicio del proceso de firma del contrato.
+
+   - `title`
+
+     Título del contrato.
+
+   - `description`
+
+     Alguna descripción del contrato.
+
+   - `finishedAt`
+
+     Fecha de finalización del proceso de firma del contrato.
+
+   - `language`
+
+     Lenguaje del contrato.
+
+   - `metadata`
+
+     Metadata del contrato.
+
+   - `reference`
+
+     Referencia del contrato
+
+   - `shortCode`
+
+     Código corto del contrato para facilitar su identificación.
+
+   - `itemsCount`
+
+     Cantidad de items que tiene el contrato.
+
+1. **Usuarios**: `"users":[]`
+
+   Los usuarios que firmarán los documentos del contrato. Cada elemento del arreglo está compuesto por:
+
+   - `id`
+
+     Identificador único del usuario en el contrato.
+
+   - `ref`
+
+     Referencia del usuario.
+
+   - `name`
+
+     El nombre del usuario.
+
+   - `email`
+
+     El correo electrónico del usuario.
+
+   - `phone`
+
+     El teléfono del usuario.
+
+   - `token`
+
+     El token del usuario que se utilizará para realizar la firma (actualizar los valores de cada item).
+
+1. **Documentos**: `"documents":[]`
+
+   Los documentos que van a ser firmados con el presente contrato.
+
+   - `id`
+
+     Identificador único del documento en el contrato.
+
+   - `name`
+
+     Nombre del documento incluyendo su extensión.
+
+   - `ext`
+
+     Extensión del documento.
+
+   - `sha`
+
+     Código sha256 del documento.
+
+   - `size`
+
+     Tamaño en bytes del documento.
+
+   - `type`
+
+     Tipo del documento.
+
+   - `url`
+
+     La URL para poder visualizar el documento
+
+1. **Items**: `"items":[]`
+
+   Ver la sección de [Contract Items](#contract-items) para conocer la estructura de estos elementos.
 
 [`PUT /contracts/v1`](#crear-un-contrato)
 
@@ -39,11 +155,17 @@ Los contratos son....
 
 ## Crear un contrato
 
+### Método y Ruta
+
+`PUT /contracts/v1`
+
 ### Request
 
-#### Cabecera
+#### Headers
 
 - `Content-Type: application/json`
+- `Authorization: some:token`
+- `x-api-key: some:key`
 
 #### Body
 
@@ -65,7 +187,7 @@ Para crear el contrato, se tiene que enviar como un solo objeto JSON los siguien
 
 1. **Documentos**
 
-   Los documentos que van a ser firmados. Mínimo 1, máximo 20.
+   Los documentos que van a ser firmados. Mínimo 1, máximo 10.
 
    - `name`
 
@@ -77,7 +199,7 @@ Para crear el contrato, se tiene que enviar como un solo objeto JSON los siguien
 
 1. **Usuarios**
 
-   Los usuarios que firmarán los documentos. Mínimo 1, máximo 20.
+   Los usuarios que firmarán los documentos. Mínimo 1, máximo 10.
 
    - `name`
 
@@ -93,14 +215,14 @@ Ejemplo del cuerpo de una solicitud para crear un contrato:
 {
     "title": "Contrato de préstamo",
     "language": "es",
-	"templateId": "mi-banco-t-001'
+	"templateId": "empresa-t-001'
     "documents": [{
         "name": "Contrato entre dos partes.pdf",
         "base64": {contenido encodificado en base64}
     }],
     "users": [
-        { "name": "Alfredo", "email": "alfredo@keynua.com" },
-        { "name": "Manuel", "email": "manuel@keynua.com" }
+        { "name": "Carlos", "email": "carlos@mail.com" },
+        { "name": "Andrea", "email": "andrea@mail.com" }
     ]
 }
 ```
@@ -120,16 +242,16 @@ Ejemplo del cuerpo de una respuesta luego de una creación satisfactoria de un c
     {
       "id": 0,
       "ref": null,
-      "name": "Alfredo",
-      "email": "alfredo@keynua.com",
+      "name": "Carlos",
+      "email": "carlos@mail.com",
       "phone": null,
       "token": "some:token"
     },
     {
       "id": 1,
       "ref": null,
-      "name": "Manuel",
-      "email": "manuel@keynua.com",
+      "name": "Andrea",
+      "email": "andrea@mail.com",
       "phone": null,
       "token": "some:token"
     }
@@ -145,20 +267,58 @@ Ejemplo del cuerpo de una respuesta luego de una creación satisfactoria de un c
       "url": "https://url-of-document"
     }
   ],
-  "items":[
-	{
-	  "id": 0
-	  "refId":
-	}
+  "items": [
+    {
+      "id": 0,
+      "version": 0,
+      "state": "pending",
+      "userId": 0,
+      "reference": "photo",
+      "title": "Foto del DNI",
+      "type": "image",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 1,
+      "version": 0,
+      "state": "pending",
+      "userId": 1,
+      "reference": "photo",
+      "title": "Foto del DNI",
+      "type": "image",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 2,
+      "version": 0,
+      "state": "pending",
+      "userId": 0,
+      "reference": "video",
+      "title": "Video Firma",
+      "type": "video",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 3,
+      "version": 0,
+      "state": "pending",
+      "userId": 1,
+      "reference": "video",
+      "title": "Video Firma",
+      "type": "video",
+      "stageIndex": 0,
+      "value": null
+    }
   ]
 }
 ```
 
 ## Obtener un contrato
 
-### Request
-
-#### Método y Ruta
+### Método y Ruta
 
 `GET /contracts/v1/:id`
 
@@ -168,7 +328,9 @@ Donde:
 
   Es el id del certificado que se quiere obtener
 
-#### Cabecera
+### Request
+
+#### Headers
 
 - `Content-Type: application/json`
 
@@ -187,16 +349,16 @@ Ejemplo del cuerpo de la respuesta:
     {
       "id": 0,
       "ref": null,
-      "name": "Alfredo",
-      "email": "alfredo@keynua.com",
+      "name": "Carlos",
+      "email": "carlos@mail.com",
       "phone": null,
       "token": "some:token"
     },
     {
       "id": 1,
       "ref": null,
-      "name": "Manuel",
-      "email": "manuel@keynua.com",
+      "name": "Andrea",
+      "email": "andrea@mail.com",
       "phone": null,
       "token": "some:token"
     }
@@ -212,11 +374,51 @@ Ejemplo del cuerpo de la respuesta:
       "url": "https://url-of-document"
     }
   ],
-  "items":[
-	{
-	  "id": 0
-	  "refId":
-	}
+  "items": [
+    {
+      "id": 0,
+      "version": 0,
+      "state": "pending",
+      "userId": 0,
+      "reference": "photo",
+      "title": "Foto del DNI",
+      "type": "image",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 1,
+      "version": 0,
+      "state": "pending",
+      "userId": 1,
+      "reference": "photo",
+      "title": "Foto del DNI",
+      "type": "image",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 2,
+      "version": 0,
+      "state": "pending",
+      "userId": 0,
+      "reference": "video",
+      "title": "Video Firma",
+      "type": "video",
+      "stageIndex": 0,
+      "value": null
+    },
+    {
+      "id": 3,
+      "version": 0,
+      "state": "pending",
+      "userId": 1,
+      "reference": "video",
+      "title": "Video Firma",
+      "type": "video",
+      "stageIndex": 0,
+      "value": null
+    }
   ]
 }
 ```
@@ -227,39 +429,39 @@ Para llevar a cabo el flujo de firma de un contrato, cada uno de los usuarios de
 
 El objeto `item` está compuesto por lo siguiente:
 
-* `id`
+- `id`
 
   Identificador del item
 
-* `version`
+- `version`
 
   Versión del item. Siempre se mostrará la última versión disponible
 
-* `userId`
+- `userId`
 
   El identificador del usuario al que está relacionado este item
 
-* `reference`
+- `reference`
 
   La referencia del item (está relacionado con la plantilla del contrato)
 
-* `title`
+- `title`
 
   Un título referente al item
 
-* `type`
+- `type`
 
   El tipo del item
 
-* `stageIndex`
+- `stageIndex`
 
   El índice del nivel al que pertenece el item. Normalmente solo se tendrá un nivel.
 
-* `value`
+- `value`
 
   El valor del item. La estructura varía de acuerdo al tipo del item.
 
-* `state`
+- `state`
 
   El estado del item. Puede tener los siguientes valores: `"success" | "pending" | "working" | "error"`
 
@@ -267,90 +469,146 @@ El objeto `item` está compuesto por lo siguiente:
 
 Para poder actualizar el valor de cada item, se debe utilizar la información que se obtiene luego de crear un certificado o de obtener un certificado por id. Así, podemos saber los tipos (`type`) de cada item y seguir los siguientes pasos para realizar la actualización.
 
-> Este procedimiento solo aplica para los items del tipo **image**, **video** y **text**. Si el item es de tipo **text**, solo realizar el Paso 3.
+> ⚠️ Este procedimiento solo aplica para los items del tipo **image** y **video**
 
-Cada uno de los items del contrato...
+### Paso 1: solicitar la información antes de subir un archivo
 
-[`POST /contracts/v1/sign/upload`](#crear-un-contrato)
-paso 1
-request
+#### Método y Ruta
+
+`POST /contracts/v1/sign/upload`
+
+#### Request
+
+##### Headers
+
+- `Content-Type: application/json`
+
+##### Body
+
+- `token`
+
+  El token del usuario del cual se actualizará el item.
+
+- `name`
+
+  El nombre del archivo que se va a subir. Debe incluir su extensión.
+
+- `md5` <sub><sup>opcional</sup></sub>
+
+  El valor md5 del archivo.
+
+Ejemplo del request:
+
+```
 {
-token:string
-name:string con ext
-md5:opcional
+  token: "some:user:token"
+  name: "some_file.pdf"
+  md5: "9a333cae630cf48165d18a9b1d33f5dd"
 }
+```
 
-response
+#### Response
+
+Si la solicitud fue satisfactoria, la respuesta tendrá la información para que puedas subir el contenido del archivo.
+
+Ejemplo de la respuesta:
+
+```
 {
-"linkId": "some:id",
-"url": "https://some:url",
-"method": "PUT",
-"headers": {
-"Content-Type": "image/jpeg"
-"Content-MD5": "si se envio md5"
+  "linkId": "some:id",
+  "url": "https://some:url:for:upload",
+  "method": "PUT",
+  "headers": {
+    "Content-Type": "application/pdf"
+    "Content-MD5": "solo si se envió md5"
+  }
 }
-}
+```
 
-Paso 2
-put a la url con la data del archivo que se quiere subir
-response 200
+### Paso 2: subir el contenido del archivo
 
-Paso 3
+Con la información obtenida en el paso 1, se subirá el archivo.
 
-[`PUT /contracts/v1/sign`](#crear-un-contrato)
+Ejemplo con cURL:
 
-request
+```
+curl -X PUT -T some_file.pdf -L "https://some:url:for:upload" -H "Content-Type: application.pdf" -H "Content-MD5: 9a333cae630cf48165d18a9b1d33f5dd"
+```
+
+> Si no hubo errores al subir el archivo, se retornará el código de estado `200`
+
+### Paso 3: actualizar el valor del item
+
+En este paso se realizará la actualización de la imagen o el video del item.
+
+#### Método y Ruta
+
+`PUT /contracts/v1/sign`
+
+#### Request
+
+##### Headers
+
+- `Content-Type: application/json`
+
+##### Body
+
+- `token`
+
+  El token del usuario del cual se actualizará el item.
+
+- `itemId`
+
+  El identificador del item del que se actualizará el valor.
+
+- `version`
+
+  La versión del item del que se actualizará el valor.
+
+- `value.linkId`
+
+  El valor obtenido en el paso 1.
+
+> Los valores `itemId` y `version` se obtienen de la respuesta de crear un certificado o de obtener un certificado por id
+
+Ejemplo de un request
 
 ```
 {
   "token": "user:token",
   "itemId": 0,
-  "version": 1,
-  "value":
-  {
+  "version": 0,
+  "value": {
     "linkId": "linkid:from:upload:response"
   }
 }
 ```
 
-response
+#### Response
+
+Si la actualización fue exitosa, se devolverá el cuerpo del item actualizado. Por ejemplo:
 
 ```
 {
    item: {
-     /**
-     * The id of the item
-     */
-    id: number;
-    /**
-     * The current version of the item
-     */
-    version: number;
-    /**
-     * The user id to which it belongs or null if it
-     * is a global item
-     */
-    userId: number | null;
-    /**
-     * The reference id
-     */
-    reference: string;
-    /**
-     * The title of the item
-     */
-    title: string;
-    /**
-     * The type of the item
-     */
-    type: string;
-    /**
-     * The stage index to which it belongs
-     */
-    stageIndex: number;
-    /**
-     * The value for this item
-     */
-    value: any;
+    id: 0,
+    version: 1,
+    userId: 0;
+    reference: "some:reference",
+    title: "some:title",
+    type: "image"
+    stageIndex: 0;
+    value: {
+	  "original": {
+        "bucket": "some:bucket",
+        "key": "some:key",
+        "contentType": "image/jpeg",
+        "hash": "some:hash",
+        "size": 20336,
+        "source": "uploadlink",
+        "url": "https://some:url:of:file"
+      }
+	}
    }
 }
 ```
