@@ -1,15 +1,25 @@
 # API Reference
 
-Nuestra API está basada en REST....
+Algunas características de nuestra API:
+
+* Está basada en REST: los payload para los `request` y `response` deben estar en formato `JSON`
+* Solo soporta `HTTPS`
+
+## Base URL
+
+La URL base de nuestra API son:
+
+* Desarrollo: https://api.dev.keynua.com
+* Producción: https://api.keynua.com
 
 # Authentication
 
-Nuestra API utiliza API Keys para autenticar las siguientes solicitudes:
+Nuestra API utiliza **API Keys** y **Authorization tokens** para autenticar las siguientes operaciones:
 
 - Crear un contrato
 - Obtener un contrato
 
-Para autenticar esta solicitudes se deben agregar las siguientes cabeceras:
+Para autenticar las solicitudes se deben agregar las siguientes cabeceras:
 
 - `Authorization`
 
@@ -27,7 +37,7 @@ Utilizamos códigos de errores de HTTP como:
 
 - `2xx`: para indicar que solicitudes exitosas
 - `5xx`: para indicar que ocurrió algún error por nuestra parte
-- `4xx`: para indicar algun error del usuario
+- `4xx`: para indicar algún error del usuario
 
 # Contracts
 
@@ -149,9 +159,11 @@ Está compuesto por lo siguiente:
 
    Ver la sección de [Contract Items](#contract-items) para conocer la estructura de estos elementos.
 
-[`PUT /contracts/v1`](#crear-un-contrato)
+Las operaciones acutalmente soportadas para los contratos son:
 
-[`GET /contracts/v1/:id`](#obtener-un-contrato)
+* Crear un contrato: [`PUT /contracts/v1`](#crear-un-contrato)
+
+* Obtener un contrato: [`GET /contracts/v1/:id`](#obtener-un-contrato)
 
 ## Crear un contrato
 
@@ -324,7 +336,7 @@ Ejemplo del cuerpo de una respuesta luego de una creación satisfactoria de un c
 
 Donde:
 
-- `:id`:
+- `:id`
 
   Es el id del certificado que se quiere obtener
 
@@ -333,6 +345,8 @@ Donde:
 #### Headers
 
 - `Content-Type: application/json`
+- `Authorization: some:token`
+- `x-api-key: some:key`
 
 ### Response
 
@@ -465,7 +479,7 @@ El objeto `item` está compuesto por lo siguiente:
 
   El estado del item. Puede tener los siguientes valores: `"success" | "pending" | "working" | "error"`
 
-## Actualizar el valor de un Item
+## Actualizar el valor de un item
 
 Para poder actualizar el valor de cada item, se debe utilizar la información que se obtiene luego de crear un certificado o de obtener un certificado por id. Así, podemos saber los tipos (`type`) de cada item y seguir los siguientes pasos para realizar la actualización.
 
