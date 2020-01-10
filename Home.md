@@ -9,7 +9,7 @@ Algunas características de nuestra API:
 
 La URL base de nuestra API son:
 
-* Desarrollo: https://api.dev.keynua.com
+* Desarrollo: https://api.stg.keynua.com
 * Producción: https://api.keynua.com
 
 # Authentication
