@@ -1,6 +1,6 @@
 # Webhooks
 
-Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se actvia uno de estos eventos, enviaremos una peticion HTTP POST a la URL configurada del webhook.
+Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se activa uno de estos eventos, enviaremos una peticion HTTP POST a la URL configurada del webhook.
 
 ## Peticion HTTP
 
@@ -8,11 +8,7 @@ Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se a
 
 - **Content-Type**
 
-	`STRING` - El tipo de contenido de la peticion.
-
-- **Host**
-
-	`STRING` - El nombre de dominio o dirección IP. Siempre con el valor de `keynuya.com`.
+	`STRING` - El tipo de contenido de la peticion. Siempre con el valor `application/json`.
 
 * **X-Keynua-Webhook-Sig**
 
@@ -25,11 +21,6 @@ Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se a
 * **X-Keynua-Webhook-Type**
 
 	`STRING` - Nombre del evento emitido.
-
-"X-Amzn-Trace-Id": "Root=1-5e1f5b4c-d3cbf52c5d8921cdb5490c9c",
-"X-Forwarded-For": "3.92.74.184",
-"X-Forwarded-Port": "443",
-"X-Forwarded-Proto": "https",
 
 #### cuerpo
 
@@ -44,7 +35,6 @@ Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se a
 * **payload**
 
 	`OBJECT` - Datos del evento que varian segun el valor de `type`.
-
 
 ## Eventos
 
@@ -131,7 +121,7 @@ Se emite cuando el proceso de firma del contrato ha empezado.
 
 * **reference**
 
-	`STRING` - Referencia del contrato.
+	`NULL|STRING` - Referencia del contrato.
 
 * **title**
 
@@ -228,7 +218,7 @@ Se emite cuando el proceso de firma del contrato ha empezado.
 	"accountId": "00000000-0000-0000-0000-000000000000",
 	"payload": {
 		"contractId": "00000000-0000-0000-0000-000000000001",
-		"reference": "",
+		"reference": null,
 		"title": "Mi primer webhook",
 		"language": "es",
 		"createdAt": "2020-01-01T00:00:00.000Z",
