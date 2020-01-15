@@ -65,7 +65,7 @@ Se emite cuando el contrato ha sido creado.
 
 * **reference**
 
-	`STRING` - Referencia del contrato
+	`NULL|STRING` - Referencia del contrato
 
 * **title**
 
