@@ -6,19 +6,19 @@ Los Webhooks le permite suscribirse a ciertos eventos en Keynua.com. Cuando se a
 
 #### cabeceras
 
-- **Content-Type**
+- **content-type**
 
 	`STRING` - El tipo de contenido de la peticion. Siempre con el valor `application/json`.
 
-* **X-Keynua-Webhook-Sig**
+* **x-keynua-webhook-sig**
 
 	`STRING` - Firma digital para el control de la manipulacion de la peticion.
 
-* **X-Keynua-Webhook-Ts**
+* **x-keynua-webhook-ts**
 
 	`STRING` - Numero de millisegundos desde UNIX Epoch (01/01/1970) cuando se envio el evento.
 
-* **X-Keynua-Webhook-Type**
+* **x-keynua-webhook-type**
 
 	`STRING` - Nombre del evento emitido.
 
