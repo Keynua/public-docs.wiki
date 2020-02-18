@@ -12,7 +12,7 @@ Lo primero que debes hacer es agregar el Widget `<header>` tag de tu sitio web.
 
 ```html
 <header>
-  <script src="https://sign.dev.keynua.com/widgets/ingest_1.js"></script>
+  <script src="https://sign.keynua.com/widgets/ingest_1.js"></script>
 </header>
 ```
 
