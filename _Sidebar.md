@@ -6,3 +6,5 @@
    * [Obtener un contrato](#obtener-un-contrato)
 5. [Contract Items](#contract-items)
    * [Actualizar el valor de un item](#actualizar-el-valor-de-un-item)
+6. [Widget] (https://github.com/Keynua/public-docs/wiki/Widget)
+   * [¿Cómo incrustar el Widget de firma?] (https://github.com/Keynua/public-docs/wiki/Widget#c%C3%B3mo-incrustar-el-widget-de-firma)
