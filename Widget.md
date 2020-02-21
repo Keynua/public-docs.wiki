@@ -76,8 +76,7 @@ Keynua proporciona una clase llamada `keynua-widget`, este muestra al Widget ocu
 ```
 
 ### uiCallback (opcional):
-Adicionalmente puedes agregar una función que se ejecuta una vez que el proceso de firma culmina, esto es particularmente útil cuando deseas redireccionar al usuario a un sitio una vez finalice el proceso de firma.
-
+Adicionalmente puedes agregar una función ejecutable.
 **Ejemplo:**
 ```html
 <div class="mi-widget"></div>
@@ -85,7 +84,7 @@ Adicionalmente puedes agregar una función que se ejecuta una vez que el proceso
 <script>
   window.Keynua.run({
     token: "***TOKEN***",
-    uiCallback: () => window.location.href = "https://www.mi-web.com"
+    uiCallback: (ev) => console.log(ev)
   });
 </script>
 ```
