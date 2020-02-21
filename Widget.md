@@ -76,7 +76,7 @@ Keynua proporciona una clase llamada `keynua-widget`, este muestra al Widget ocu
 ```
 
 ### uiCallback (opcional):
-Adicionalmente puedes agregar una función ejecutable.
+Adicionalmente puedes agregar una función ejecutable que se llama para distintos eventos generados por el widget.
 **Ejemplo:**
 ```html
 <div class="mi-widget"></div>
