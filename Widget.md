@@ -46,7 +46,7 @@ Como paso final es necesario ejecutar el Widget para que este pueda funcionar co
 
 Adicionalmente puedes pasarle una serie de parámetros a la función `Keynua.run()` para usos más avanzados, ten en cuenta que al hacerlo de esta manera deberas indicar siempre el `token` de firma.
 
-### token (requerido):
+#### token (requerido):
 El token de firma del usuario generado al momento de crear el contrato.
 
 **Ejemplo:**
@@ -60,7 +60,7 @@ El token de firma del usuario generado al momento de crear el contrato.
 </script>
 ```
 
-### widgetContainer (opcional):
+#### widgetContainer (opcional):
 Keynua proporciona una clase llamada `keynua-widget`, este muestra al Widget ocupando todo el espacio disponible, si deseas, puedes reemplazarlo y deberás indicar la nueva clase en las opciones.
 
 **Ejemplo:**
@@ -75,7 +75,22 @@ Keynua proporciona una clase llamada `keynua-widget`, este muestra al Widget ocu
 </script>
 ```
 
-### uiCallback (opcional):
+#### widgetContainerId (opcional):
+Otra forma de indicar el elemento html donde se debe renderizar el Widget de Keynua es pasando el id del elemento.
+
+**Ejemplo:**
+```html
+<div id="the-widget"></div>
+
+<script>
+  window.Keynua.run({
+    token: "***TOKEN***",
+    widgetContainerId: "the-widget"
+  });
+</script>
+```
+
+#### uiCallback (opcional):
 Adicionalmente puedes agregar una función ejecutable que se llama para distintos eventos generados por el widget.
 **Ejemplo:**
 ```html
@@ -88,6 +103,103 @@ Adicionalmente puedes agregar una función ejecutable que se llama para distinto
   });
 </script>
 ```
+
+## Eventos
+Todos los eventos que se envían a la función proporcionada en uiCallback extienden de la siguiente estructura:
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|name|string|El nombre del evento|
+|url|string|El url actual desde donde se está ejecutando el widget|
+|sessionId|string|El id de la sesión|
+|timestamp|string|La fecha de emisión del evento en formato ISO|
+|contractId|string|El identificador del contrato de Keynua al que hace referencia|
+|userId|number|El identificador interno de Keynua del usuario dentro del contrato|
+|templateId|string|El identificador del proceso utilizado para el contrato|
+
+Los tipos de eventos pueden ser identificados por el atributo `name` y son los siguientes (todos los eventos extienden de la estructura base y solo se definen los atributos adicionales):
+
+### ViewsLoadedEvent
+Cuando se cargaron las vistas a mostrar.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|views|View[]|Un arreglo de las vistas a mostrar|
+
+### ViewDisplayedEvent
+Cuando se muestra una vista específica.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|view|View|La vista que se está mostrando|
+
+### ViewValueSetEvent
+Cuando se asigna un valor a una vista.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|view|View|La vista a la cual se le ha asignado el valor|
+
+### ViewsFailedEvent
+Cuando no fue posible obtener las vistas a mostrar.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|error|Error|El error generado|
+
+### SubmitStartedEvent
+Cuando se está por enviar los datos al servidor de Keynua.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|bytesTotal|number|El total en bytes que fueron enviados|
+
+### SubmitFinishedEvent
+Cuando se enviaron todos los datos de las vistas actuales al servidor de Keynua.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|bytesTotal|number|El total en bytes que fueron enviados|
+
+### SubmitFailedEvent
+Cuando no fue posible enviar los datos al servidor de Keynua.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|error|Error|El error generado|
+|bytesTotal|number|El total en bytes que se debía enviar|
+|percent|number|El porcentaje hasta el que llegó el envío|
+
+### DetailsLoadedEvent
+Cuando se cargó el detalle del contrato.
+
+### DetailsFailedEvent
+Cuando no fue posible obtener el detalle del contrato.
+
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|error|Error|El error generado|
+
+### Estructuras adicionales
+Se definen algunas estructuras adicionales que son enviadas en los eventos:
+
+#### View
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|id|string|El identificador de la vista|
+|type|string|El tipo de vista. Puede ser `info` o `input`|
+|input|null/`Input`|Cuando la vista es de tipo `input` se enviará un objeto de tipo `Input`|
+
+#### Input
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|id|number|El identificador del input|
+|refId|string|El identificador utilizado por el proceso|
+|type|string|El tipo de elemento definido en el proceso|
+|version|number|La versión del input|
+|userId|number/null|El identificador del usuario al que le pertenece el input|
+|value|any|El valor actual de la vista|
+
 
 ## Listado de errores
 
