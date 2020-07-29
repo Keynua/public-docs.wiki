@@ -45,7 +45,7 @@ A contract is the object that contains the documents, users, and items that will
 
 It is made up of the following:
 
-1. ** Main information **
+1. **Main information**
 
    - `id`
 
@@ -95,7 +95,7 @@ It is made up of the following:
 
      Quantity of items that the contract has.
 
-1. ** Users **: `" users ": []`
+1. **Users**: `" users ": []`
 
    The users who will sign the contract documents. Each element of the arrangement is made up of:
 
@@ -123,7 +123,7 @@ It is made up of the following:
 
      The token of the user that will be used to perform the signature (update the values ​​of each item).
 
-1. ** Documents **: `" documents ": []`
+1. **Documents**: `" documents ": []`
 
    The documents that are going to be signed with this contract.
 
@@ -155,15 +155,15 @@ It is made up of the following:
 
      The URL to view the document
 
-1. ** Items **: `" items ": []`
+1. **Items**: `" items ": []`
 
    See the [Contract Items] section (# contract-items) to know the structure of these elements.
 
 Currently supported operations for contracts are:
 
-* Create a contract: [`PUT / contracts / v1`] (# create-a-contract)
+* Create a contract: [`PUT / contracts / v1`] (#create-a-contract)
 
-* Get a contract: [`GET / contracts / v1 /: id`] (# get-a-contract)
+* Get a contract: [`GET / contracts / v1 /: id`] (#get-a-contract)
 
 ## Create a contract
 
@@ -175,7 +175,7 @@ Currently supported operations for contracts are:
 
 #### Headers
 
-- `Content-Type: application / json`
+- `Content-Type: application/json`
 - `Authorization: some: token`
 - `x-api-key: some: key`
 
@@ -183,7 +183,7 @@ Currently supported operations for contracts are:
 
 To create the contract, the following concepts must be sent as a single JSON object:
 
-1. ** Main information **
+1. **Main information**
 
    - `title`
 
@@ -197,7 +197,7 @@ To create the contract, the following concepts must be sent as a single JSON obj
 
      It is the identifier for the template to be used when creating the certificate.
 
-1. ** Documents **
+1. **Documents**
 
    The documents to be signed. Minimum 1, maximum 10.
 
@@ -209,7 +209,7 @@ To create the contract, the following concepts must be sent as a single JSON obj
 
      Base64 encoded file
 
-1. ** Users **
+1. **Users**
 
    The users who will sign the documents. Minimum 1, maximum 10.
 
@@ -223,7 +223,7 @@ To create the contract, the following concepts must be sent as a single JSON obj
 
 Example of the body of a request to create a contract:
 
-`` ''
+```
 {
     "title": "Loan agreement",
     "language": "es",
@@ -237,7 +237,7 @@ Example of the body of a request to create a contract:
         {"name": "Andrea", "email": "andrea@mail.com"}
     ]
 }
-`` ''
+```
 
 ### Response
 
@@ -354,7 +354,7 @@ Returns the certificate object if the requested id is valid it was successful. O
 
 Example of the response body:
 
-`` ''
+```
 {
   "id": "some: id",
   "createdAt": "2019-08-23T17: 54: 44.266Z",
@@ -435,7 +435,7 @@ Example of the response body:
     }
   ]
 }
-`` ''
+```
 
 # Contract Items
 
@@ -513,13 +513,13 @@ In order to update the value of each item, the information obtained after creati
 
 Example of request:
 
-`` ''
+```
 {
   token: "some: user: token"
   name: "some_file.pdf"
   md5: "9a333cae630cf48165d18a9b1d33f5dd"
 }
-`` ''
+```
 
 #### Response
 
@@ -527,7 +527,7 @@ If the request was successful, the response will have the information so that yo
 
 Example of the answer:
 
-`` ''
+```
 {
   "linkId": "some: id",
   "url": "https: // some: url: for: upload",
@@ -537,7 +537,7 @@ Example of the answer:
     "Content-MD5": "only if md5 was sent"
   }
 }
-`` ''
+```
 
 ### Step 2: upload the file contents
 
@@ -545,9 +545,9 @@ With the information obtained in step 1, the file will be uploaded.
 
 Example with cURL:
 
-`` ''
+```
 curl -X PUT -T some_file.pdf -L "https: // some: url: for: upload" -H "Content-Type: application.pdf" -H "Content-MD5: 9a333cae630cf48165d18a9b1d33f5dd"
-`` ''
+```
 
 > If there were no errors while uploading the file, the status code `200` will be returned
 
@@ -587,7 +587,7 @@ In this step, the image or video of the item will be updated.
 
 Example of a request
 
-`` ''
+```
 {
   "token": "user: token",
   "itemId": 0,
@@ -596,13 +596,13 @@ Example of a request
     "linkId": "linkid: from: upload: response"
   }
 }
-`` ''
+```
 
 #### Response
 
 If the update was successful, the body of the updated item will be returned. For example:
 
-`` ''
+```
 {
    item: {
     id: 0,
@@ -625,4 +625,4 @@ If the update was successful, the body of the updated item will be returned. For
 }
    }
 }
-`` ''
+```
