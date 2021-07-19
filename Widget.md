@@ -200,6 +200,46 @@ Se definen algunas estructuras adicionales que son enviadas en los eventos:
 |userId|number/null|El identificador del usuario al que le pertenece el input|
 |value|any|El valor actual de la vista|
 
+## Personalizar el diseño del Widget
+
+### El atributo `theme` en los options del widget
+Con este atributo puedes hacer modificaciones del diseño de las vistas usando propiedades CSS en `camelCase`. Por ejemplo la propiedad CSS `background-color` ahora se colorcaría `backgroundColor`.
+
+```HTML
+<div class="mi-widget"></div>
+<script>
+  window.Keynua.run({
+		token: "***TOKEN***",
+		theme: {
+			bgDark: {
+				// Aquí personalizas las propiedades de bgDark usando reglas CSS
+				backgroundColor: "black",
+			}
+		}
+  });
+</script>
+```
+
+Existen muchos atributos para muchos aspectos de como se visualiza el widget, aquí mencionaremos las principales:
+
+* **bgDark**: Estilo usado en vistas con fondo oscuro, por ejemplo la vista de aceptación de términos y condiciones o la vista de proceso finalizado.
+* **card**: Usado en los elementos de documentos.
+* **placeholderEmpty**: Antes de tomar una fotografía se muestra una imagen, a esta imagen se le conoce como `placeholderEmpty`, aquí podrás cambiar esa imagen.
+* **placeholderVideoEmpty**: Posee un comportamiento similar a `placeholderEmpty` solo que este es previo a capturar un video.
+* **paragraph**: Modifica el estilo del texto simple a lo largo de todo el widget.
+* **h1, h2, h3, h4, h5, h6**: Modifica el estilo del texto de los encabezados HTML a lo largo de todo el widget.
+* **btn**: El botón por diseño por defecto.
+* **btnPrimary**: Diseño del botón primario de Keynua.
+* **btnSecondary**: Diseño del botón secundario de Keynua.
+* **btnPlain**: Diseño del botón plano de Keynua.
+* **btnDisabled**: Diseño del botón deshabilitado de Keynua.
+* **colorPrimary**: Modifica el diseño de los textos de color primario en el widget.
+* **colorSecondary**: Modifica el diseño de los textos de color secundario en el widget.
+* **colorError**: Modifica el diseño de los textos de color para casos de error en el widget.
+* **inputText**: Modifica el diseño de los input de tipo texto en el widget.
+* **shortCodeEven**: Cambia el estilo de los números pares del shortcode.
+* **shortCodeOdd**: Cambia el estilo de los números impares del shortcode.
+
 
 ## Listado de errores
 
