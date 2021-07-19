@@ -8,4 +8,5 @@
    * [Actualizar el valor de un item](#actualizar-el-valor-de-un-item)
 6. [Widget](https://github.com/Keynua/public-docs/wiki/Widget)
    * [¿Cómo incrustar el Widget de firma?](https://github.com/Keynua/public-docs/wiki/Widget#c%C3%B3mo-incrustar-el-widget-de-firma)
+   * [¿Cómo modificar el diseño del widget de firma?](https://github.com/Keynua/public-docs/wiki/Widget#personalizar-el-dise%C3%B1o-del-widget)
    * [Listado de errores](https://github.com/Keynua/public-docs/wiki/Widget#listado-de-errores)
