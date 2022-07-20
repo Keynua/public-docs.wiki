@@ -103,6 +103,10 @@ Adicionalmente puedes agregar una función ejecutable que se llama para distinto
   });
 </script>
 ```
+#### 3D liveness (opcional):
+Para realizar 3D liveness es necesario colocar este folder en la raíz de tu sitio web.
+
+[facetec.zip](https://github.com/Keynua/public-docs/files/9154109/facetec.zip)
 
 ## Eventos
 Todos los eventos que se envían a la función proporcionada en uiCallback extienden de la siguiente estructura:
