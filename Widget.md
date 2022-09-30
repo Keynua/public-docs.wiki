@@ -184,6 +184,17 @@ Cuando no fue posible obtener el detalle del contrato.
 |--------|----|-----------|
 |error|Error|El error generado|
 
+### ItemErrorsEvent
+Cuando el contrato cargado presenta errores.
+|Atributo|Tipo|Descripcion|
+|--------|----|-----------|
+|itemErrors|array|Lista de errores del contrato|
+|itemErrors[*].itemId|string|Id del item que dió el error|
+|itemErrors[*].itemType|string|Tipo del item que dió el error|
+|itemErrors[*].code|string|Código del error|
+|itemErrors[*].message|string|Descripción del error|
+|itemErrors[*].data|objeto (opcional)|Detalle adicional del error|
+
 ### Estructuras adicionales
 Se definen algunas estructuras adicionales que son enviadas en los eventos:
 
