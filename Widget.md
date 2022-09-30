@@ -195,6 +195,10 @@ Cuando el contrato cargado presenta errores.
 |itemErrors[*].message|string|Descripción del error|
 |itemErrors[*].data|objeto (opcional)|Detalle adicional del error|
 
+El evento es lanzado **sólo** para los siguientes códigos de error:
+- `InvalidInstructionGrade` cuando el firmante es iletrado según reniec.
+- `InvalidVerificationDigit` cuando el firmante ingresa un dígito de verificación incorrecto.
+
 ### Estructuras adicionales
 Se definen algunas estructuras adicionales que son enviadas en los eventos:
 
