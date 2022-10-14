@@ -6,9 +6,14 @@ El widget de firma de Keynua (en adelante Widget) es la manera de firmar contrat
 
 ### El script
 
-Lo primero que debes hacer es agregar el Widget `<header>` tag de tu sitio web.
+Lo primero que debes hacer es agregar el Widget `<header>` tag de tu sitio web teniendo en cuenta el ambiente que se usará:
 
-**Ejemplo:**
+```
+URL PROD: https://sign.keynua.com
+URL STG: https://sign.stg.keynua.com
+```
+
+**Ejemplo para PROD:**
 
 ```html
 <header>
