@@ -51,6 +51,8 @@ Como paso final es necesario ejecutar el Widget para que este pueda funcionar co
 
 Adicionalmente puedes pasarle una serie de parámetros a la función `Keynua.run()` para usos más avanzados, ten en cuenta que al hacerlo de esta manera deberas indicar siempre el `token` de firma.
 
+Por ejemplo, si quieres que el widget se refresque en busca de actualizaciones puedes enviar el número de segundos en el option **autoRefresh**. El valor mínimo que puedes enviar es 30.
+
 #### token (requerido):
 El token de firma del usuario generado al momento de crear el contrato.
 
