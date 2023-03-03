@@ -110,6 +110,20 @@ Adicionalmente puedes agregar una función ejecutable que se llama para distinto
   });
 </script>
 ```
+#### autoRefresh (opcional):
+Valor numérico en segundos que podrás enviar para que el flujo de firma busque actualizaciones y refresque la vista. El valor mínimo posible es 30.
+**Ejemplo:**
+```html
+<div class="mi-widget"></div>
+
+<script>
+  window.Keynua.run({
+    token: "***TOKEN***",
+    autoRefresh: 30
+  });
+</script>
+```
+
 #### 3D liveness (opcional):
 Para que la validación 3D funcione correctamente es necesario que la ruta `/3d` responda con los archivos correctos. Por este motivo, en el servidor que provee los archivos de tu aplicación web se debe crear una nueva ruta `/3d/*`. Esta será consultada por el widget de keynua, deberá descargar el archivo solicitado del servidor de keynua en https://sign.keynua.com y deberá devolverlos para ser utilizados. En el caso de estar utilizando el ambiente de pruebas se deberá utilizar https://sign.stg.keynua.com.
 
