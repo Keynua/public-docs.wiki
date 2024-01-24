@@ -123,22 +123,6 @@ Valor numérico en segundos que podrás enviar para que el flujo de firma busque
 </script>
 ```
 
-#### 3D liveness (opcional):
-Para que la validación 3D funcione correctamente es necesario que la ruta `/3d` responda con los archivos correctos. Por este motivo, en el servidor que provee los archivos de tu aplicación web se debe crear una nueva ruta `/3d/*`. Esta será consultada por el widget de keynua, deberá descargar el archivo solicitado del servidor de keynua en https://sign.keynua.com y deberá devolverlos para ser utilizados. En el caso de estar utilizando el ambiente de pruebas se deberá utilizar https://sign.stg.keynua.com.
-
-Por ejemplo, en [express](https://expressjs.com/) se tendría que agregar las siguientes lineas.
-```js
-app.get("/3d/*", (req, res) => {
-	if (req.path.endsWith(".js")) {
-		res.append("content-type", "application/javascript");
-	} else if (req.path.endsWith(".wasm")) {
-		res.append("content-type", "application/wasm");
-	}
-	https.get("https://sign.keynua.com" + req.url, (httpRes) => {
-		httpRes.pipe(res);
-	});
-});
-```
 Es importante que por cada archivo se devuelva el header `content-type` correcto. 
 
 ## Eventos
