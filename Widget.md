@@ -281,10 +281,12 @@ Existen muchos atributos para muchos aspectos de como se visualiza el widget, aq
 
 Aquí una lista de los errores que pueden verse al momento de incrustar el Widget:
 * **Component does not have a token**:
-	Este error se muestra cuando el Widget no ha podido encontrar el atributo `token` dentro de las opciones al momento de llamar a `Keynua.run()`
+	Este error se muestra cuando el Widget no ha podido encontrar el atributo `token` dentro de las opciones al momento de llamar a `Keynua.run()`.
 * **403 - Forbidden**:
 	Este error sucede cuando el atributo `data-token` contiene un token inválido.
 * **Pantalla en blanco (white screen)**:
 	Algunas veces puede suceder que al momento de ejecutar el Widget no logres visualizarlo, esto puede pasar principalmente porque no es posible obtener el contenedor del Widget `widgetContainer`.
 * **error when trying to upload the value**:
 	Este error indica que no ha podido culminar el proceso de firma debido a que no ha podido subir los archivos como las fotografías y videos, esto puede ser provocado principalmente por una conexión inestable a internet.
+* **Congelado y sin errores**:
+	Si el widget está congelado, es decir, no cambia la pantalla de carga o no funciona al hacer clic y no hay algún error visual o en la consola, es porque React ha dejado de supervisar el componente. Esto sucede al eliminar el contenedor del widget en el HTML y volverlo a poner. Adicionalmente, puede ocurrir si ejecuta el Keynua.run del lado servidor y no en el navegador del cliente.
