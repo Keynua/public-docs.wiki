@@ -23,7 +23,7 @@ URL STG: https://sign.stg.keynua.com
 
 ### El token de firma
 
-Un dato muy importante para poder realizar la firma es el **token**, este le pertenece al usuario que va a realizar la firma usando el Widget, este token se genera al momento de crear el Contrato o Identificación. Al crear un contrato, obtendrás el token de cada usuario dentro del campo ["users"](https://keynua.github.io/slate/#propiedades-de-un-usuario). Al crear una identificación, obtendrás el token en el campo [userToken](https://keynua.github.io/slate/#propiedades-de-una-verificacion-de-identidad).
+Un dato muy importante para poder realizar la firma es el **token**, este le pertenece al usuario que va a realizar la firma usando el Widget, este token se genera al momento de crear el Contrato o Identificación. Al crear un contrato, obtendrás el token de cada usuario dentro del campo ["users"](https://keynua.github.io/slate/#propiedades-de-un-usuario). Al crear una identificación, obtendrás el token en el campo ["userToken"](https://keynua.github.io/slate/#propiedades-de-una-verificacion-de-identidad).
 
 El token debe ser colocado dentro de una etiqueta `<div>` en la propiedad `data-token` y la clase `keynua-widget`.
 
